@@ -1,0 +1,62 @@
+[
+  {
+    "year":2016,
+    "avg_eur_inr":74.3625348837,
+    "days":258,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2017,
+    "avg_eur_inr":73.5248476563,
+    "days":256,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2018,
+    "avg_eur_inr":80.7170976562,
+    "days":256,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2019,
+    "avg_eur_inr":78.8396875,
+    "days":256,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2020,
+    "avg_eur_inr":84.6217906977,
+    "days":258,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2021,
+    "avg_eur_inr":87.4476447876,
+    "days":259,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2022,
+    "avg_eur_inr":82.6921744186,
+    "days":258,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2023,
+    "avg_eur_inr":89.296015625,
+    "days":256,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2024,
+    "avg_eur_inr":90.5616342412,
+    "days":257,
+    "source":"Frankfurter API (ECB reference rates)"
+  },
+  {
+    "year":2025,
+    "avg_eur_inr":98.48640625,
+    "days":256,
+    "source":"Frankfurter API (ECB reference rates)"
+  }
+]
