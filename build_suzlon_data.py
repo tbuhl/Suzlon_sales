@@ -20,6 +20,8 @@ CACHE_DIR = APP_DIR / "data_cache"
 CACHE_FILE = CACHE_DIR / "suzlon_parsed_data.pkl"
 REVIEW_XLSX = DATA_DIR / "suzlon_economy_review.xlsx"
 FX_JSON = DATA_DIR / "inr_eur_yearly_avg.json"
+SUPPLEMENT_JSON = DATA_DIR / "suzlon_orders_supplement.json"
+QUARTERLY_JSON = DATA_DIR / "suzlon_quarterly_results.json"
 
 
 def clean_text(value: Any) -> str | None:
@@ -596,6 +598,81 @@ def parse_orders_workbook(workbook: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return orders, platforms
 
 
+def load_supplement() -> dict[str, Any]:
+    """Orders and economy rows announced after the last row of the workbook (data/suzlon_orders_supplement.json)."""
+    if not SUPPLEMENT_JSON.exists():
+        return {}
+    try:
+        return json.loads(SUPPLEMENT_JSON.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def merge_supplement_orders(orders: pd.DataFrame, platforms: pd.DataFrame, supplement: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Append the supplement orders (same columns as the workbook parse); rows already in the workbook are skipped."""
+    rows = supplement.get("orders", [])
+    if not rows:
+        return orders, platforms
+    existing = {(pd.Timestamp(d).normalize(), round(float(m), 1)) for d, m in zip(orders["order_date"], orders["size_mw"]) if pd.notna(d)}
+    counters: dict[int, int] = {}
+    for oid in orders["order_id"]:
+        year, n = str(oid).split("_")
+        counters[int(year)] = max(counters.get(int(year), -1), int(n))
+    new_orders, new_platforms = [], []
+    for r in sorted(rows, key=lambda x: x["date"]):
+        date = pd.Timestamp(r["date"]).normalize()
+        size = float(r["size_mw"])
+        if (date, round(size, 1)) in existing:
+            continue
+        year = int(date.year)
+        counters[year] = counters.get(year, -1) + 1
+        order_id = f"{year}_{counters[year]:04d}"
+        state_raw = clean_text(r.get("state")) or "Unknown"
+        state = normalize_india_state(state_raw)
+        country = normalize_country(r.get("country", "India"))
+        region, continent = country_region_continent(country)
+        customer = clean_text(r.get("customer")) or "Unknown"
+        common = {
+            "country": country, "region": region, "continent": continent, "service_scheme": "Unknown", "service_time_years": np.nan,
+            "customer": customer, "wind_farm": clean_text(r.get("wind_farm")) or "Unknown", "state_raw": state_raw, "state": state,
+            "delivery_q": np.nan, "delivery_year": np.nan, "delivery_days": np.nan,
+        }
+        qty, mw_rating = float(r["turbines"]), float(r["mw_rating"])
+        platform = clean_text(r.get("platform")) or "Unknown"
+        new_orders.append(
+            {
+                "order_id": order_id, "sheet_name": "press releases", "sheet_year": year, "order_date": date, "order_year": year,
+                "order_quarter": int(date.quarter), **common, "size_mw": size, "primary_platform": platform,
+            }
+        )
+        new_platforms.append(
+            {
+                "order_id": order_id, "sheet_year": year, "order_year": year, "order_date": date, **common,
+                "order_size_mw": size, "slot": 1, "platform": platform, "turbines_qty": qty,
+                "rotor_m": float(r["rotor_m"]), "mw_rating": mw_rating, "slot_mw": qty * mw_rating,
+            }
+        )
+    if not new_orders:
+        return orders, platforms
+    orders = pd.concat([orders, pd.DataFrame(new_orders)], ignore_index=True)
+    platforms = pd.concat([platforms, pd.DataFrame(new_platforms)], ignore_index=True)
+    mw = platforms.groupby("order_id")["slot_mw"].sum(min_count=1)
+    qty = platforms.groupby("order_id")["turbines_qty"].sum(min_count=1)
+    orders["platform_mw_sum"] = orders["order_id"].map(mw)
+    orders["turbines_qty_sum"] = orders["order_id"].map(qty)
+    orders["mw_gap"] = orders["size_mw"] - orders["platform_mw_sum"]
+    return orders, platforms
+
+
+def merge_supplement_economy(economy_raw: pd.DataFrame, supplement: dict[str, Any]) -> pd.DataFrame:
+    rows = supplement.get("economy", [])
+    if not rows:
+        return economy_raw
+    add = pd.DataFrame([{"metric": r["metric"], "year": int(r["year"]), "value": float(r["value"])} for r in rows])
+    out = pd.concat([economy_raw[["metric", "year", "value"]], add], ignore_index=True)
+    return out.drop_duplicates(["metric", "year"], keep="first").sort_values(["metric", "year"]).reset_index(drop=True)
+
+
 def extract_report_candidates(reports_dir: Path) -> pd.DataFrame:
     if not reports_dir.exists():
         return pd.DataFrame(columns=["report", "fiscal_year_end", "page", "keyword", "line", "numbers"])
@@ -706,14 +783,16 @@ def build_review_excel(
         notes.to_excel(writer, sheet_name="notes", index=False)
 
 
-def build_dataset() -> None:
+def build_dataset(reuse_reports: bool = False) -> None:
+    """Build the cache. ``reuse_reports`` keeps the annual-report extraction from the existing cache (it is slow)."""
     if not WORKBOOK.exists():
         raise FileNotFoundError(f"Workbook not found: {WORKBOOK}")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-    economy_raw = parse_economy_sheet(WORKBOOK)
+    supplement = load_supplement()
+    economy_raw = merge_supplement_economy(parse_economy_sheet(WORKBOOK), supplement)
     economy_inr = (
         economy_raw[economy_raw["metric"].apply(is_inr_cr_metric)]
         .rename(columns={"value": "value_inr_cr"})
@@ -723,10 +802,16 @@ def build_dataset() -> None:
     fx_yearly = fetch_yearly_fx_rates(years)
     economy_eur = convert_inr_cr_to_eur_million(economy_inr, fx_yearly)
 
-    report_candidates = extract_report_candidates(REPORTS_DIR)
-    report_highlights = build_report_highlights(report_candidates)
+    old = pd.read_pickle(CACHE_FILE) if (reuse_reports and CACHE_FILE.exists()) else {}
+    if old.get("report_candidates") is not None and len(old.get("report_candidates")):
+        report_candidates = old["report_candidates"]
+        report_highlights = old.get("report_highlights", build_report_highlights(report_candidates))
+    else:
+        report_candidates = extract_report_candidates(REPORTS_DIR)
+        report_highlights = build_report_highlights(report_candidates)
 
     orders, platforms = parse_orders_workbook(WORKBOOK)
+    orders, platforms = merge_supplement_orders(orders, platforms, supplement)
     unannounced = pd.DataFrame(columns=["sheet_name", "sheet_year", "quarter", "unannounced_mw"])
 
     app_frames: list[pd.DataFrame] = []
@@ -799,4 +884,6 @@ def build_dataset() -> None:
 
 
 if __name__ == "__main__":
-    build_dataset()
+    import sys
+
+    build_dataset(reuse_reports="--reuse-reports" in sys.argv)

@@ -1,0 +1,139 @@
+{
+ "description": "Suzlon wind orders announced after the last row of Suzlon_data_2026.xls (17 Dec 2025), from Suzlon press releases and trade press. size_mw = turbines x rated MW per turbine.",
+ "orders_checked_through": "2026-10-13",
+ "orders_check_note": "Searched Suzlon's press releases and trade press on 13 Oct 2026; no order announcements were found for January-February 2026 or April 2026. Suzlon states over 1.1 GW of new FY27 orders to 25 Aug 2026.",
+ "orders": [
+  {
+   "date": "2026-03-24",
+   "state": "Maharashtra",
+   "customer": "GAIL (India) Ltd",
+   "turbines": 47,
+   "platform": "S120-2MW",
+   "rotor_m": 120,
+   "mw_rating": 2.1,
+   "tower": null,
+   "note": "Supply and erection oversight; sixth GAIL order; Nandurbar petrochemical plant",
+   "source": "https://www.energetica-india.net/news/suzlon-group-secures-100-mw-wind-energy-order-from-gail",
+   "size_mw": 98.7
+  },
+  {
+   "date": "2026-05-22",
+   "state": "Karnataka",
+   "customer": "Sunsure Energy",
+   "turbines": 65,
+   "platform": "S144-3MW",
+   "rotor_m": 144,
+   "mw_rating": 3.0,
+   "tower": null,
+   "note": "Bijapur district; takes S144/3 MW platform sales to nearly 9 GW",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-3-mw-platform-sales-reach-nearly-9-gw-with-a-new-195-mw-order-from-sunsure-energy/",
+   "size_mw": 195.0
+  },
+  {
+   "date": "2026-06-25",
+   "state": "Andhra Pradesh",
+   "customer": "Tata Power Renewable Energy Ltd. (TPREL)",
+   "turbines": 127,
+   "platform": "S144-3MW",
+   "rotor_m": 144,
+   "mw_rating": 3.15,
+   "tower": null,
+   "note": "DevCo-led EPC contract; Anantapur district",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-crosses-1-gw-partnership-with-tata-power-following-a-dev-co-led-new-400-mw-epc-order/",
+   "size_mw": 400.05
+  },
+  {
+   "date": "2026-06-30",
+   "state": "Karnataka",
+   "customer": "Sunsure Energy",
+   "turbines": 21,
+   "platform": "S175-5MW",
+   "rotor_m": 175,
+   "mw_rating": 5.0,
+   "tower": "160 m hybrid lattice tower",
+   "note": "First commercial order for the S175 (5.0 MW); Bijapur district",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-s-s175-5-0-mw-marks-a-strong-commercial-debut-with-a-105-mw-order-from-sunsure-energy/",
+   "size_mw": 105.0
+  },
+  {
+   "date": "2026-07-23",
+   "state": "Andhra Pradesh",
+   "customer": "Waaree Forever Energies Pvt. Ltd.",
+   "turbines": 64,
+   "platform": "S144-3MW",
+   "rotor_m": 144,
+   "mw_rating": 3.15,
+   "tower": null,
+   "note": "Maiden DevCo-led EPC wind order from the Waaree Group",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-powers-waaree-group-s-renewable-ambitions-with-a-maiden-dev-co-led-201-6-mw-wind-order/",
+   "size_mw": 201.6
+  },
+  {
+   "date": "2026-08-25",
+   "state": "Madhya Pradesh",
+   "customer": "Torrent Green Energy",
+   "turbines": 76,
+   "platform": "S144-3MW",
+   "rotor_m": 144,
+   "mw_rating": 3.3,
+   "tower": null,
+   "note": "Sixth Torrent order; partnership 1,306 MW; includes grid integration and O&M",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-and-torrent-partnership-grows-to-over-1-3-gw-with-a-new-250-mw-wind-order/",
+   "size_mw": 250.8
+  },
+  {
+   "date": "2026-09-08",
+   "state": "Madhya Pradesh",
+   "customer": "Ayana Renewable Power Ltd.",
+   "turbines": 64,
+   "platform": "S144-3MW",
+   "rotor_m": 144,
+   "mw_rating": 3.15,
+   "tower": null,
+   "note": "Limbawas; EPC offering; takes S144 past 10 GW of cumulative orders",
+   "source": "https://www.suzlon.com/media/press/press-releases/suzlon-wins-its-maiden-200-mw-wind-energy-order-from-ayana-renewable-power/",
+   "size_mw": 201.6
+  }
+ ],
+ "economy": [
+  {
+   "metric": "Revenue (INR_cr)",
+   "year": 2026,
+   "value": 16679.0,
+   "source": "Suzlon Q1 FY27 release (FY26 audited consolidated revenue from operations)"
+  },
+  {
+   "metric": "order backlog [MW]",
+   "year": 2026,
+   "value": 5892.0,
+   "source": "Q4 FY26 results coverage (order book ~5.9 GW at 31 March 2026)"
+  }
+ ],
+ "cross_checks": [
+  {
+   "customer_group": "Torrent Power / Green Energy",
+   "stated_cumulative_mw": 1306.0,
+   "as_of": "2026-08-25",
+   "source": "Suzlon press release, Torrent order (25 Aug 2026): partnership now stands at 1,306 MW with this sixth order"
+  },
+  {
+   "customer_group": "Sunsure Energy",
+   "stated_cumulative_mw": 400.8,
+   "as_of": "2026-06-30",
+   "source": "Suzlon press release, Sunsure S175 order (30 Jun 2026): cumulative partnership 400.8 MW"
+  },
+  {
+   "customer_group": "Tata Power Renewable",
+   "stated_cumulative_mw": 1000.0,
+   "as_of": "2026-06-25",
+   "source": "Suzlon press release, Tata Power order (25 Jun 2026): cumulative partnership over 1 GW",
+   "lower_bound": true
+  }
+ ],
+ "stated_fy_orders": {
+  "fy": 2027,
+  "as_of": "2026-08-25",
+  "mw": 1100.0,
+  "source": "Suzlon press release, Torrent order (25 Aug 2026): over 1.1 GW of new orders received in FY27 till now"
+ }
+}

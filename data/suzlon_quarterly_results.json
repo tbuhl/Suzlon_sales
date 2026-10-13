@@ -1,0 +1,127 @@
+{
+ "source": "Suzlon Group quarterly results press releases (suzlon.com) and results coverage; consolidated, INR crore; fiscal year ends 31 March (FY26 = April 2025 - March 2026)",
+ "retrieved": "2026-10-13",
+ "notes": "FY25 quarterly figures are the year-ago comparatives quoted in coverage and are incomplete. Order books for Q1 and Q2 FY26 are rounded GW figures; the roll-forward (opening order book + new orders - deliveries) is therefore approximate. Quarterly deliveries add to 1,626 MW against the reported 1,625 MW for 9M FY26 (rounding). FY26 totals: deliveries 2,456 MW, revenue INR 16,679 crore, EBITDA INR 3,022 crore, PAT INR 3,163 crore.",
+ "fy_totals": {
+  "2026": {
+   "deliveries_mw": 2456,
+   "revenue_cr": 16679,
+   "ebitda_cr": 3022,
+   "pbt_cr": 2422,
+   "pat_cr": 3163,
+   "order_book_mw": 5892,
+   "deferred_tax_asset_cr": 742
+  },
+  "2025": {
+   "revenue_cr": 10851,
+   "order_book_mw": 5025
+  }
+ },
+ "guidance": {
+  "fy": 2027,
+  "ebitda_margin": [
+   0.17,
+   0.18
+  ],
+  "as_of": "Q1 FY27 results coverage (July 2026)"
+ },
+ "quarterly": [
+  {
+   "fy": 2025,
+   "quarter": 1,
+   "deliveries_mw": 274,
+   "revenue_cr": 2021.6,
+   "ebitda_cr": null,
+   "pat_cr": null,
+   "order_book_mw": null,
+   "new_orders_mw": null,
+   "basis": "reported (deliveries, revenue)",
+   "note": "Q1 FY25 comparatives quoted in the Q1 FY26 coverage"
+  },
+  {
+   "fy": 2025,
+   "quarter": 2,
+   "deliveries_mw": 256,
+   "revenue_cr": null,
+   "ebitda_cr": null,
+   "pat_cr": 200.6,
+   "order_book_mw": null,
+   "new_orders_mw": null,
+   "basis": "reported (deliveries, PAT)",
+   "note": ""
+  },
+  {
+   "fy": 2025,
+   "quarter": 3,
+   "deliveries_mw": 447,
+   "revenue_cr": 2969,
+   "ebitda_cr": null,
+   "pat_cr": 388,
+   "order_book_mw": null,
+   "new_orders_mw": null,
+   "basis": "reported (deliveries, revenue, PAT)",
+   "note": ""
+  },
+  {
+   "fy": 2026,
+   "quarter": 1,
+   "deliveries_mw": 444,
+   "revenue_cr": 3117,
+   "ebitda_cr": 599,
+   "pat_cr": 324,
+   "order_book_mw": 5700,
+   "new_orders_mw": 1000,
+   "basis": "reported",
+   "note": "Record Q1 then; order book about 5.7 GW and about 1 GW of new orders"
+  },
+  {
+   "fy": 2026,
+   "quarter": 2,
+   "deliveries_mw": 565,
+   "revenue_cr": 3866,
+   "ebitda_cr": 721,
+   "pat_cr": 1279,
+   "order_book_mw": 6200,
+   "new_orders_mw": null,
+   "basis": "reported",
+   "note": "PAT includes deferred tax asset recognition of INR 718 crore"
+  },
+  {
+   "fy": 2026,
+   "quarter": 3,
+   "deliveries_mw": 617,
+   "revenue_cr": 4228,
+   "ebitda_cr": 739,
+   "pat_cr": 445,
+   "order_book_mw": 6400,
+   "new_orders_mw": null,
+   "basis": "reported",
+   "note": "Highest quarterly deliveries in the company's history at the time; order book 6.4 GW"
+  },
+  {
+   "fy": 2026,
+   "quarter": 4,
+   "deliveries_mw": 830,
+   "revenue_cr": 5468,
+   "ebitda_cr": 964,
+   "pat_cr": 1114,
+   "order_book_mw": 5892,
+   "new_orders_mw": null,
+   "basis": "reported",
+   "note": "Record deliveries; FY26 PAT includes a non-cash deferred tax asset of INR 742 crore"
+  },
+  {
+   "fy": 2027,
+   "quarter": 1,
+   "deliveries_mw": 506,
+   "revenue_cr": 3819,
+   "ebitda_cr": 595,
+   "pat_cr": 305,
+   "order_book_mw": 6100,
+   "new_orders_mw": 1000,
+   "basis": "reported",
+   "note": "Commissioning 269 MW (2.3x); supply-chain disruption pushed 10-20% of deliveries into later quarters; one aggregator shows 5,933 MW for the order book",
+   "drivers": "management cites temporary logistics disruption from the geopolitical situation, strategic investments, and a change of scope and segment mix"
+  }
+ ]
+}

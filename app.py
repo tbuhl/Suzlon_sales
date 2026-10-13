@@ -11,6 +11,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from intel.common import load_quarterly_results
+from intel.ui import get_intel, render_executive_briefing, render_intelligence_lab
+
 APP_TITLE = "Suzlon Sales Intelligence Dashboard"
 APP_DIR = Path(__file__).resolve().parent
 CACHE_FILE = APP_DIR / "data_cache" / "suzlon_parsed_data.pkl"
@@ -344,6 +347,20 @@ div[data-testid="stMetric"] div[data-testid="stMetricValue"] {{
   letter-spacing: -0.01em;
 }}
 
+.st-key-header_kpis div[data-testid="stMetricValue"] {{
+  font-size: 1.5rem;
+}}
+
+.st-key-header_kpis div[data-testid="stMetricValue"] > div,
+.st-key-header_kpis div[data-testid="stMetricDelta"] > div {{
+  overflow: visible !important;
+  text-overflow: clip !important;
+}}
+
+.st-key-header_kpis div[data-testid="stMetricDelta"] > div {{
+  white-space: normal !important;
+}}
+
 div[data-testid="stMetricDelta"] {{
   color: {metric_delta_color} !important;
   font-size: 0.72rem !important;
@@ -485,7 +502,9 @@ def latest_data_caption(payload: dict[str, Any]) -> str:
     fx_txt = str(int(fx_year)) if pd.notna(fx_year) else "-"
     gen_txt = str(generated) if generated else "-"
 
-    return f"Latest handled data -> Economy year: {econ_txt}; Orders: {order_txt}; FX year: {fx_txt}; Cache generated (UTC): {gen_txt}."
+    results = load_quarterly_results()
+    results_txt = str(results["quarterly"].iloc[-1]["label"]) if results else "-"
+    return f"Latest handled data -> Economy year: {econ_txt}; Orders: {order_txt}; Quarterly results: {results_txt}; FX year: {fx_txt}; Cache generated (UTC): {gen_txt}."
 
 
 def apply_filters(orders: pd.DataFrame, platforms: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -1259,6 +1278,12 @@ def render_information_page() -> None:
         "manual structuring in the source workbook."
     )
 
+    st.write(
+        "Quarterly deliveries, revenue, EBITDA, PAT and order book come from Suzlon's results press releases (`data/suzlon_quarterly_results.json`); "
+        "orders announced after the workbook's last row come from press releases and trade press (`data/suzlon_orders_supplement.json`). "
+        "Fiscal years end in March (FY27 = April 2026 - March 2027)."
+    )
+
     st.markdown("**INR to EUR conversion**")
     st.write(
         "Most financial values are presented in Indian Rupees Crore (INR Cr). Converted EUR values are estimated as "
@@ -1271,7 +1296,7 @@ def render_information_page() -> None:
     st.markdown("**How to use and navigate**")
     st.write("Use sidebar filters to restrict years, states, customers, platforms, and minimum order size.")
     st.write(
-        "Start with Overall Economics, then drill into Year-by-Year, Across Years, Platform Analytics, India state map, and Correlations."
+        "Start with the Executive Briefing for the company-level story and the Intelligence Lab for deeper analytics, then drill into Year-by-Year, Across Years, Platform Analytics, India state map, and Correlations."
     )
 
     st.markdown("**Disclaimer**")
@@ -1339,10 +1364,15 @@ def main() -> None:
         st.warning("Filters returned no rows. Adjust the sidebar filters.")
         return
 
-    render_header_metrics(orders_f, platforms_f)
+    intel = get_intel(payload.get("economy", pd.DataFrame(columns=["metric", "year", "value"])), orders, platforms, payload.get("fx_yearly"))
+
+    with st.container(key="header_kpis"):
+        render_header_metrics(orders_f, platforms_f)
     tabs = st.tabs(
         [
-            "Overall Economics",
+            "Economy Summary",
+            "Executive Briefing",
+            "Intelligence Lab",
             "Year-by-Year Overview",
             "Across Years",
             "Platform Analytics",
@@ -1354,16 +1384,20 @@ def main() -> None:
     with tabs[0]:
         render_overall_economics(payload, orders_f)
     with tabs[1]:
-        render_yearly_overview(orders_f, platforms_f)
+        render_executive_briefing(intel)
     with tabs[2]:
-        render_across_years(orders_f, platforms_f)
+        render_intelligence_lab(intel, orders_f, platforms_f)
     with tabs[3]:
-        render_platform_analytics(platforms_f)
+        render_yearly_overview(orders_f, platforms_f)
     with tabs[4]:
-        render_india_state_map(orders_f)
+        render_across_years(orders_f, platforms_f)
     with tabs[5]:
-        render_correlations(orders_f, platforms_f)
+        render_platform_analytics(platforms_f)
     with tabs[6]:
+        render_india_state_map(orders_f)
+    with tabs[7]:
+        render_correlations(orders_f, platforms_f)
+    with tabs[8]:
         render_information_page()
 
 
